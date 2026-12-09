@@ -4,16 +4,46 @@ The same 24-product SSR app, counter, persisted theme toggle, and live search in
 Next.js, React Router (the Remix entry), Astro, Qwik, and bext. Every measured
 request renders fresh HTML.
 
+## Hydro.js (opt-in entry) — equal CPU budget, 2026-12-08
+
+`apps/hydro` renders the same page with `hydro-js` 2.3.4 and
+`hydro-js-integrations` 2.2.3. The page is a TSX component that
+`hydro-js-integrations/compiler` turns into a string renderer at build time,
+similar to how Astro compiles `.astro` files. Every request still renders the
+page with fresh data and a fresh `data-rendered-at` timestamp. The browser
+attaches `reactive()`/`observe()` signals from `hydro-js/reactivity` to the
+server-rendered DOM. Hydro is a library, not a meta-framework, so the server
+is a plain `node:http` handler.
+A bare `node:http` server returning the same 6 KB page as a constant string
+reaches about 76,000 RPS under the same CPU budget and load.
+
+| Framework            | RPS median |   RPS min–max | TTFB p50 |       p99 |    JS gzip | Process start |
+| -------------------- | ---------: | ------------: | -------: | --------: | ---------: | ------------: |
+| Hydro.js             |     60,182 | 57,087–61,583 |  0.75 ms |   1.75 ms |   2.46 KiB |         55 ms |
+| Astro                |      6,521 |   6,234–6,905 |  6.20 ms |  28.17 ms |   0.33 KiB |        141 ms |
+| Next.js              |        576 |       529–596 | 24.14 ms | 135.39 ms | 134.55 KiB |        305 ms |
+| Qwik                 |        462 |       461–484 | 85.46 ms | 154.85 ms |  34.79 KiB |        155 ms |
+| React Router (Remix) |        395 |       394–428 | 35.63 ms | 168.72 ms | 113.19 KiB |        157 ms |
+
+Three rotating sweeps, 20-second warmup, eight-second load at 50 connections.
+Every server tree shares CPU 10; clients use CPUs 0–9 and 12–21 (i9-14900K,
+WSL2, Node 26.14.0). All entries passed every browser, SSR, freshness, HTTP and
+CPU-affinity check. bext was not available on this host, so it is not included
+in this run; compare it with the matched tables below.
+[Campaign summary](results/experiments/2026-12-08-hydro-one-cpu/table.md).
+
+Hydro is opt-in: add `--frameworks hydro ...` to include it.
+
 ## Compiler Request plans — equal CPU budget, 2026-11-06
 
 The compiler now proves when loaders and layouts cannot use their Request input,
 so PRISM can skip constructing it. Loaders and HTML still run fresh on every
 request. The pass is opt-in with `BEXT_PRISM_CALL_PLANS=1`.
 
-| Framework | RPS median | RPS min–max | CPU ms/request | p99 |
-|---|---:|---:|---:|---:|
-| Astro | 4,648 | 4,450–4,696 | 0.2147 | 31.37 ms |
-| bext (PRISM), compiler plan on | 3,704 | 3,674–3,947 | 0.2695 | 33.25 ms |
+| Framework                      | RPS median | RPS min–max | CPU ms/request |      p99 |
+| ------------------------------ | ---------: | ----------: | -------------: | -------: |
+| Astro                          |      4,648 | 4,450–4,696 |         0.2147 | 31.37 ms |
+| bext (PRISM), compiler plan on |      3,704 | 3,674–3,947 |         0.2695 | 33.25 ms |
 
 A separate same-binary flag-off/on comparison measures **3,735 → 3,837 RPS (+2.75%)**, with CPU/request changing -2.78%. Astro remains ahead in the matched comparison above.
 
@@ -34,13 +64,13 @@ Bootstrap reuse was inconsistent and remains unselected.
 
 Every framework receives **20 seconds of warmup**, followed by an eight-second load at concurrency 50, repeated in three rotating sweeps. This passes the observed delayed profiler initialization in Bext; continuous profiling and HTTP access logging remain enabled. Bext uses the merged native/SDK source, documented opt-in preparation/hash/scanner/text settings and `--bext-log-filter warn`. Every complete server tree shares CPU 10; clients exclude that physical core and its SMT sibling.
 
-| Framework | RPS median | RPS min–max | CPU ms/request | p99 |
-|---|---:|---:|---:|---:|
-| Astro | 4,975 | 4,665–5,165 | 0.2007 | 29.13 ms |
-| bext (PRISM) | 3,732 | 3,370–3,844 | 0.2680 | 31.45 ms |
-| Next.js | 482 | 478–507 | 2.0719 | 165.01 ms |
-| Qwik | 471 | 468–486 | 2.1184 | 164.32 ms |
-| React Router (Remix) | 368 | 360–379 | 2.7073 | 203.17 ms |
+| Framework            | RPS median | RPS min–max | CPU ms/request |       p99 |
+| -------------------- | ---------: | ----------: | -------------: | --------: |
+| Astro                |      4,975 | 4,665–5,165 |         0.2007 |  29.13 ms |
+| bext (PRISM)         |      3,732 | 3,370–3,844 |         0.2680 |  31.45 ms |
+| Next.js              |        482 |     478–507 |         2.0719 | 165.01 ms |
+| Qwik                 |        471 |     468–486 |         2.1184 | 164.32 ms |
+| React Router (Remix) |        368 |     360–379 |         2.7073 | 203.17 ms |
 
 **Astro remains ahead in throughput.** All 15 load/browser entries passed: 238,454 measured HTTP 200 responses, zero load errors and zero CPU-affinity violations. Counter, persisted theme, search/reset, 24-product SSR and fresh render stamps pass for every entry. These short shared-host runs show observed variation, not confidence intervals.
 
@@ -56,11 +86,11 @@ per row use 20-second warmups and 15-second loads; profiling, access logs and
 fresh rendering stay enabled. The flag-off/on comparison uses the same binary
 and SDK in balanced AB/BA/AB order.
 
-| Compiler Request plan | V8 / HTTP | Connections | Median RPS | RPS min–max | Server CPU equivalents | p99 |
-|---|---|---:|---:|---:|---:|---:|
-| Off | 12 / 12 | 50 | 30,980 | 29,767–31,962 | 12.02 | 4.56 ms |
-| On | 12 / 12 | 50 | 37,131 | 33,758–38,979 | 13.98 | 3.04 ms |
-| On | 16 / 24 | 200 | 26,018 | 22,764–26,278 | 11.11 | 13.05 ms |
+| Compiler Request plan | V8 / HTTP | Connections | Median RPS |   RPS min–max | Server CPU equivalents |      p99 |
+| --------------------- | --------- | ----------: | ---------: | ------------: | ---------------------: | -------: |
+| Off                   | 12 / 12   |          50 |     30,980 | 29,767–31,962 |                  12.02 |  4.56 ms |
+| On                    | 12 / 12   |          50 |     37,131 | 33,758–38,979 |                  13.98 |  3.04 ms |
+| On                    | 16 / 24   |         200 |     26,018 | 22,764–26,278 |                  11.11 | 13.05 ms |
 
 Compiler plans change median 50-connection throughput **+19.86%**. All nine full-machine entries pass: **5,427,612 warmup and 4,166,720 measured HTTP 200 responses**, with zero warmup/load errors. Flag-on entries account for 3,437,953 warmup and 2,775,568 measured HTTP 200 responses. All three 200-connection runs pass the browser/SSR/freshness checks.
 
@@ -81,15 +111,15 @@ do not establish a machine ceiling.
 Three equal eight-second sweeps per framework, concurrency 50; medians and every
 sweep's range below. All raw data, including CPU affinity audits, is retained.
 
-| Framework | Version | RPS median | RPS min–max | TTFB p50 | p99 | JS gzip |
-|---|---|---:|---:|---:|---:|---:|
-| Astro | 7.4.6 | 4,290 | 4,169–4,336 | 9.93 ms | 36.89 ms | 0.33 KiB |
-| bext (PRISM) | 0.2.9* | 2,102 | 2,079–2,175 | 22.94 ms | 65.00 ms | 5.71 KiB |
-| Next.js | 16.4.5 | 448 | 441–453 | 28.63 ms | 170.24 ms | 134.55 KiB |
-| Qwik | 1.20.3 | 415 | 365–417 | 95.86 ms | 187.43 ms | 34.79 KiB |
-| React Router (Remix) | 8.5.1 | 369 | 365–378 | 39.72 ms | 190.14 ms | 113.19 KiB |
+| Framework            | Version | RPS median | RPS min–max | TTFB p50 |       p99 |    JS gzip |
+| -------------------- | ------- | ---------: | ----------: | -------: | --------: | ---------: |
+| Astro                | 7.4.6   |      4,290 | 4,169–4,336 |  9.93 ms |  36.89 ms |   0.33 KiB |
+| bext (PRISM)         | 0.2.9\* |      2,102 | 2,079–2,175 | 22.94 ms |  65.00 ms |   5.71 KiB |
+| Next.js              | 16.4.5  |        448 |     441–453 | 28.63 ms | 170.24 ms | 134.55 KiB |
+| Qwik                 | 1.20.3  |        415 |     365–417 | 95.86 ms | 187.43 ms |  34.79 KiB |
+| React Router (Remix) | 8.5.1   |        369 |     365–378 | 39.72 ms | 190.14 ms | 113.19 KiB |
 
-*The local bext runtime/toolkit is identified by exact SHA-256 hashes in the
+\*The local bext runtime/toolkit is identified by exact SHA-256 hashes in the
 [metadata](results/runs/2026-11-05-one-cpu-final/metadata.json). Its four V8 workers
 and one HTTP worker all share the same single CPU. A separate one-V8-worker
 control and unrestricted configured-server control are in [RESULTS.md](RESULTS.md).
@@ -133,7 +163,7 @@ Puppeteer downloads a compatible browser during installation;
 
 ```bash
 npm ci
-for fw in next remix astro qwik; do
+for fw in next remix astro qwik hydro; do
   (cd "apps/$fw" && npm ci && npm run build) || exit 1
 done
 

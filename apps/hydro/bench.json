@@ -1,0 +1,6 @@
+{
+    "framework": "Hydro.js",
+    "port": 8105,
+    "buildDir": "dist",
+    "start": "PORT=8105 node dist/server.js"
+}

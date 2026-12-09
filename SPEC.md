@@ -33,6 +33,9 @@ Server-rendered page containing, in order:
   - Astro: static + `client:load` / `client:visible` islands (vanilla or React).
   - Qwik (QwikCity): resumable components, default.
   - bext (PRISM): `"use resumable"` islands.
+  - Hydro.js (opt-in entry): a TSX page compiled to a string renderer by
+    `hydro-js-integrations/compiler`; the client attaches `reactive()`/`observe()`
+    signals to the SSR DOM (no client re-render or hydration pass).
 - No analytics, no extra fonts, no images. Minimal CSS, inline or one small file.
 - Production build + production server. No dev mode in any measurement.
 - Each app's prod server binds to its assigned port (see ports.txt).

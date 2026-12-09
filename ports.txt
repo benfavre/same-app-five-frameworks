@@ -2,4 +2,5 @@ next     8101
 remix    8102
 astro    8103
 qwik     8104
+hydro    8105
 bext     (masquerade subdomain)

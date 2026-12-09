@@ -38,6 +38,7 @@ PACKAGES = {
     "remix": ["react-router", "@react-router/node", "@react-router/serve", "react", "react-dom", "vite"],
     "astro": ["astro", "@astrojs/node", "vite"],
     "qwik": ["@builder.io/qwik", "@builder.io/qwik-city", "vite", "express"],
+    "hydro": ["hydro-js", "hydro-js-integrations"],
 }
 
 
@@ -425,7 +426,7 @@ def sweep_order(frameworks, repeat):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "results/runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
-    parser.add_argument("--frameworks", nargs="+", choices=FRAMEWORKS, default=FRAMEWORKS)
+    parser.add_argument("--frameworks", nargs="+", choices=[*FRAMEWORKS, "hydro"], default=FRAMEWORKS)
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--duration", type=int, default=8)
     parser.add_argument("--warmup-seconds", type=int, default=2,

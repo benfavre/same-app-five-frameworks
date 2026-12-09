@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 NAMES = {"next": "Next.js", "remix": "React Router (Remix)", "astro": "Astro",
-         "qwik": "Qwik", "bext": "bext (PRISM)"}
+         "qwik": "Qwik", "bext": "bext (PRISM)", "hydro": "Hydro.js"}
 
 
 def read(path):

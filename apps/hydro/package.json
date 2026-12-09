@@ -1,0 +1,19 @@
+{
+    "name": "same-app-hydro",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node build.ts",
+        "start": "PORT=8105 node dist/server.js",
+        "typecheck": "tsc"
+    },
+    "dependencies": {
+        "hydro-js": "2.3.4",
+        "hydro-js-integrations": "2.2.3"
+    },
+    "devDependencies": {
+        "@types/node": "26.6.11",
+        "esbuild": "0.25.12",
+        "typescript": "7.0.2"
+    }
+}
