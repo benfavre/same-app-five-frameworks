@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-28",
+  "host": "bext-rbx1",
+  "cpu": "AMD Ryzen 9 9950X 16-Core Processor (32 logical CPUs)",
+  "runtime": "Bext v2.0 Pure-Rattle + Bun 1.5.0 app_runner (SO_REUSEPORT)",
+  "nodeBaseline": "v26.12.1",
+  "campaignTotals": {
+    "runs": 13,
+    "http200Responses": 36087098,
+    "errors": 0
+  },
+  "equalOneCpu": {
+    "serverCpus": [10],
+    "campaigns": [
+      "runs/2026-12-28-rattle-bun15-1cpu",
+      "runs/2026-12-28-rattle-bun15-other3-1cpu",
+      "runs/2026-12-28-five-frameworks-rattle-1cpu",
+      "runs/2026-12-28-bext-legacy-tuned-1cpu"
+    ],
+    "frameworks": {
+      "astro": {
+        "rpsMedian": 20002,
+        "rpsRange": [19691, 20281],
+        "ttfbP50Ms": 2.35,
+        "p99Ms": 4.77,
+        "processStartMs": 112,
+        "clientJsGzipKib": 0.33,
+        "node26RpsMedian": 11854,
+        "speedupVsNode26": 1.69
+      },
+      "bext": {
+        "rpsMedian": 19021,
+        "rpsRange": [18885, 19233],
+        "ttfbP50Ms": 2.68,
+        "p99Ms": 3.19,
+        "processStartMs": 70,
+        "clientJsGzipKib": 4.81,
+        "legacyTunedRpsMedian": 7999,
+        "speedupVsLegacyTuned": 2.38
+      },
+      "qwik": {
+        "rpsMedian": 4541,
+        "rpsRange": [4381, 4547],
+        "ttfbP50Ms": 10.26,
+        "p99Ms": 21.6,
+        "processStartMs": 107,
+        "clientJsGzipKib": 34.79,
+        "node26RpsMedian": 693,
+        "speedupVsNode26": 6.55
+      },
+      "remix": {
+        "rpsMedian": 2904,
+        "rpsRange": [2828, 2973],
+        "ttfbP50Ms": 17.17,
+        "p99Ms": 21.85,
+        "processStartMs": 101,
+        "clientJsGzipKib": 113.19,
+        "node26RpsMedian": 631,
+        "speedupVsNode26": 4.6
+      },
+      "next": {
+        "rpsMedian": 1711,
+        "rpsRange": [1707, 1722],
+        "ttfbP50Ms": 23.48,
+        "p99Ms": 52.24,
+        "processStartMs": 265,
+        "clientJsGzipKib": 134.55,
+        "node26RpsMedian": 888,
+        "speedupVsNode26": 1.93
+      }
+    }
+  },
+  "fullMachine": {
+    "campaign": "runs/2026-12-28-rattle-bun15-full-c50",
+    "workers": 12,
+    "concurrency": 50,
+    "rpsMedian": 84345,
+    "rpsRange": [83973, 85810],
+    "ttfbP50Ms": 0.45,
+    "p99Ms": 2.43,
+    "processStartMs": 56,
+    "clientJsGzipKib": 4.81
+  }
+}

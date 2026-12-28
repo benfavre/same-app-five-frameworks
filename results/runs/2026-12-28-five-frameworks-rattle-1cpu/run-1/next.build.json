@@ -1,0 +1,10 @@
+{
+  "bytes": 5170656,
+  "directories": {
+    ".next": 5170656
+  },
+  "excludes": [
+    "cache",
+    "diagnostics"
+  ]
+}

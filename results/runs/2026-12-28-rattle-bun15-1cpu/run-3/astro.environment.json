@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-28T19:08:49.460819+00:00",
+  "loadBefore": [
+    1.23291015625,
+    1.5205078125,
+    1.86962890625
+  ],
+  "startCommand": "BEXT_V8_POOL_SIZE=1 /tmp/bun-1.5.0 --no-env-file --config=/dev/null /opt/bext-apps/app_runner/serve.mjs /tmp/rattle-fw-astro-bun15 127.0.0.1:8103",
+  "finishedAt": "2026-12-28T19:09:25.391117+00:00",
+  "loadAfter": [
+    1.38330078125,
+    1.513671875,
+    1.85302734375
+  ]
+}

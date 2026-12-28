@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-28T18:04:42.937030+00:00",
+  "loadBefore": [
+    2.080078125,
+    1.0703125,
+    4.6494140625
+  ],
+  "startCommand": "BEXT_PRISM_RENDER_CACHE=0 BEXT_V8_POOL_PER_WORKER_CAP=64 BEXT_V8_POOL_QUEUE_DEPTH=256 ${BEXT_BIN:-bext-server} run . --listen 127.0.0.1:8105",
+  "finishedAt": "2026-12-28T18:05:18.582670+00:00",
+  "loadAfter": [
+    1.8720703125,
+    1.12744140625,
+    4.53369140625
+  ]
+}

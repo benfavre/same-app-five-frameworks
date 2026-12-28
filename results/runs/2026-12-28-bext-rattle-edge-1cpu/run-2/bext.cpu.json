@@ -1,0 +1,226 @@
+{
+  "method": "sampled /proc server process tree; all thread affinity masks",
+  "sampleIntervalSeconds": 0.25,
+  "clockTicksPerSecond": 100,
+  "wallSeconds": 8.494509785436094,
+  "cpuSeconds": 8.0,
+  "averageCpuCores": 0.9417847765289605,
+  "requestedCpuAffinity": [
+    10
+  ],
+  "affinityViolations": [],
+  "errors": [],
+  "samples": [
+    {
+      "elapsedSeconds": 0.008686745539307594,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 0.2678493922576308,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 0.5265403836965561,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 0.7853343281894922,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 1.0427941977977753,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 1.3000985737890005,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 1.557484183460474,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 1.8148482320830226,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 2.071761134080589,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 2.328670999966562,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 2.5871222699061036,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 2.845298674888909,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 3.1028389343991876,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 3.3598353723064065,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 3.6169892270118,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 3.874173166230321,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 4.132789136841893,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 4.389992764219642,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 4.6489836582913995,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 4.907983829267323,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 5.166730715893209,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 5.425704086199403,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 5.684815848246217,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 5.943723195232451,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 6.202623309567571,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 6.461538210511208,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 6.720470825210214,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 6.979411074891686,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 7.238290458917618,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 7.496672499924898,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 7.755468216724694,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 8.014470562338829,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 8.273498095571995,
+      "processCount": 3,
+      "threadCount": 14
+    },
+    {
+      "elapsedSeconds": 8.49450706038624,
+      "processCount": 3,
+      "threadCount": 14
+    }
+  ],
+  "processes": [
+    {
+      "pid": 3173192,
+      "parent": 3169514,
+      "startTicks": 639416008,
+      "cpuTicks": 1,
+      "threadCount": 1,
+      "threadCpuAffinities": [
+        [
+          10
+        ]
+      ],
+      "cpuSeconds": 0.0
+    },
+    {
+      "pid": 3173193,
+      "parent": 3173192,
+      "startTicks": 639416009,
+      "cpuTicks": 1928,
+      "threadCount": 7,
+      "threadCpuAffinities": [
+        [
+          10
+        ]
+      ],
+      "cpuSeconds": 5.46
+    },
+    {
+      "pid": 3173206,
+      "parent": 3173192,
+      "startTicks": 639416015,
+      "cpuTicks": 872,
+      "threadCount": 6,
+      "threadCpuAffinities": [
+        [
+          10
+        ]
+      ],
+      "cpuSeconds": 2.54
+    }
+  ]
+}

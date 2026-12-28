@@ -4,6 +4,52 @@ The same 24-product SSR app, counter, persisted theme toggle, and live search in
 Next.js, React Router (the Remix entry), Astro, Qwik, and bext. Every measured
 request renders fresh HTML.
 
+## Bext v2.0 Pure-Rattle + Bun 1.5.0 `app_runner` — 2026-12-28
+
+Measured on `bext-rbx1` (AMD Ryzen 9 9950X 16-Core / 32 logical CPUs, Linux 6.8,
+Node v26.12.1, Bun 1.5.0, oha 1.14.0, Puppeteer 25.16.0). Every warmup, load,
+24-product SSR, fresh-render, browser-interaction, and CPU-affinity check passes.
+Across all 13 `2026-12-28` benchmark campaigns, the harness verified **36,087,098
+HTTP 200 responses with 0 errors**.
+
+### Equal 1-CPU budget (`CPU 10`) — Bun 1.5.0 `app_runner` vs Node 26
+
+Every server process tree is pinned to one hardware thread (`CPU 10`); clients
+exclude that physical core and its SMT sibling. Running all five frameworks on
+Bext v2.0's Bun 1.5.0 `app_runner` accelerates Astro, Next.js, React Router, and
+Qwik **1.69×–6.55×** over Node 26, while **bext (PRISM)** delivers **19,021 RPS**
+with the lowest p99 latency (**3.19 ms**) and fastest cold start (**70 ms**).
+
+| Framework | Node 26 RPS (1 CPU) | Bun 1.5.0 `app_runner` RPS (1 CPU) | RPS min–max | TTFB p50 | p99 | Process start | Speedup vs Node 26 / legacy | JS gzip |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Astro | 11,854 | 20,002 | 19,691–20,281 | 2.35 ms | 4.77 ms | 112 ms | 1.69× | 0.33 KiB |
+| bext (PRISM) | 7,999* | 19,021 | 18,885–19,233 | 2.68 ms | 3.19 ms | 70 ms | 2.38×* | 4.81 KiB |
+| Qwik | 693 | 4,541 | 4,381–4,547 | 10.26 ms | 21.60 ms | 107 ms | 6.55× | 34.79 KiB |
+| React Router (Remix) | 631 | 2,904 | 2,828–2,973 | 17.17 ms | 21.85 ms | 101 ms | 4.60× | 113.19 KiB |
+| Next.js | 888 | 1,711 | 1,707–1,722 | 23.48 ms | 52.24 ms | 265 ms | 1.93× | 134.55 KiB |
+
+*Legacy baseline for bext (PRISM) on the same `bext-rbx1` host is the tuned
+Rust+V8 `bext-server` (`7,999` RPS in [`2026-12-28-bext-legacy-tuned-1cpu`](results/runs/2026-12-28-bext-legacy-tuned-1cpu/table.md)).
+Evidence: [`2026-12-28-rattle-bun15-1cpu`](results/runs/2026-12-28-rattle-bun15-1cpu/table.md),
+[`2026-12-28-rattle-bun15-other3-1cpu`](results/runs/2026-12-28-rattle-bun15-other3-1cpu/table.md),
+[`2026-12-28-five-frameworks-rattle-1cpu`](results/runs/2026-12-28-five-frameworks-rattle-1cpu/table.md),
+and [`results/latest-rattle-bun15.json`](results/latest-rattle-bun15.json).
+
+### Full-machine throughput (`bext-rbx1`, unrestricted, c=50)
+
+Configured-server throughput across all 32 logical CPUs (12 workers, concurrency
+50), tracing the Rattle IPC fix, kernel `SO_REUSEPORT` balancing, and Bun 1.5.0
+bytecode upgrade:
+
+| Configuration | Median RPS | RPS min–max | TTFB p50 | p99 | Process start | Run |
+|---|---:|---:|---:|---:|---:|---|
+| Pure-Rattle `app_runner` (pre-IPC fix) | 24,640 | 24,312–24,926 | 1.76 ms | 4.46 ms | 61 ms | [`2026-12-28-bext-rattle-full-c50`](results/runs/2026-12-28-bext-rattle-full-c50/table.md) |
+| Pure-Rattle `app_runner` (IPC fix) | 78,623 | 77,921–79,037 | 0.50 ms | 2.40 ms | 61 ms | [`2026-12-28-bext-rattle-patched-full-c50`](results/runs/2026-12-28-bext-rattle-patched-full-c50/table.md) |
+| Pure-Rattle `app_runner` + 12 `SO_REUSEPORT` | 80,236 | 79,086–80,285 | 0.49 ms | 2.45 ms | 78 ms | [`2026-12-28-bext-rattle-reuseport12-c50`](results/runs/2026-12-28-bext-rattle-reuseport12-c50/table.md) |
+| **Pure-Rattle + Bun 1.5.0 + 12 `SO_REUSEPORT`** | **84,345** | **83,973–85,810** | **0.45 ms** | **2.43 ms** | **56 ms** | [`2026-12-28-rattle-bun15-full-c50`](results/runs/2026-12-28-rattle-bun15-full-c50/table.md) |
+
+---
+
 ## Compiler Request plans — equal CPU budget, 2026-11-06
 
 The compiler now proves when loaders and layouts cannot use their Request input,

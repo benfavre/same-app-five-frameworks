@@ -1,6 +1,6 @@
 /** @jsxImportSource @bext-stack/framework */
 import { Raw } from "@bext-stack/framework/jsx-runtime";
-import { resumableIsland } from "@bext-stack/framework/signals";
+import { resumableIsland } from "@bext-stack/framework/experimental/resumable";
 import Counter from "../components/Counter";
 import ThemeToggle from "../components/ThemeToggle";
 import SearchFilter from "../components/SearchFilter";
